@@ -1,0 +1,12 @@
+services:
+  subtitle-workbench:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NPM_REGISTRY: https://registry.npmmirror.com
+    image: subtitle-workbench:latest
+    container_name: subtitle-workbench
+    ports:
+      - "8080:80"
+    restart: unless-stopped
